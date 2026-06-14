@@ -29,4 +29,14 @@ export default defineConfig({
     },
     cssCodeSplit: true
   },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./src/__tests__/setup.js'],
+    include: ['src/**/*.{test,spec}.{js,jsx}'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/util/auth.js', 'src/util/appUtil.js', 'src/components/auth/ProtectedRoute.jsx', 'src/pages/Auth.jsx'],
+    },
+  },
 });
