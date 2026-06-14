@@ -1,0 +1,39 @@
+name: Build Checks - CI
+
+on:
+  push:
+    branches:
+      - master
+      - develop
+      - EK-* #Run for all branches starting with EK- (For JIRA branches)
+  pull_request:
+    branches:
+      - master
+      - develop
+      - EK-* #Run for all branches starting with EK- (For JIRA branches)
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build the app
+        run: npm run build
+
+      - name: Check build output
+        run: |
+          if [ ! -d "dist" ]; then
+            echo "Build directory does not exist. Build failed."
+            exit 1
+          fi
