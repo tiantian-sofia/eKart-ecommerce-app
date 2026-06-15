@@ -20,6 +20,10 @@ export default defineConfig({
   css: {
     postcss: './postcss.config.js'
   },
+  test: {
+    globals: true,
+    environment: 'node',
+  },
   build: {
     minify: 'terser', // Use 'terser' for minification
     terserOptions: {
