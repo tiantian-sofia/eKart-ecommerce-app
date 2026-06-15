@@ -29,4 +29,8 @@ export default defineConfig({
     },
     cssCodeSplit: true
   },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+  },
 });
